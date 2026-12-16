@@ -1,4 +1,4 @@
-name: Build desktop prerelease
+name: Build desktop release
 
 on:
   push:
@@ -73,8 +73,13 @@ jobs:
           path: dist
           merge-multiple: true
 
-      - name: Create prerelease and attach installers
+      - name: Create GitHub release and attach installers
         env:
           GH_TOKEN: ${{ github.token }}
           TAG_NAME: ${{ github.ref_name }}
-        run: gh release create "$TAG_NAME" dist/* --repo "$GITHUB_REPOSITORY" --prerelease --generate-notes
+        run: |
+          if [[ "$TAG_NAME" == *-* ]]; then
+            gh release create "$TAG_NAME" dist/* --repo "$GITHUB_REPOSITORY" --prerelease --generate-notes
+          else
+            gh release create "$TAG_NAME" dist/* --repo "$GITHUB_REPOSITORY" --latest --generate-notes
+          fi

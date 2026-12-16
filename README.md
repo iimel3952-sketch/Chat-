@@ -34,7 +34,7 @@ npm run dist:linux
 
 Artifacts are written to `release/`: Windows NSIS installer and portable executable, macOS DMG and ZIP, and Linux AppImage, DEB, and tar.gz. Desktop packages load the static Next.js export. Set Supabase environment variables before building if the packaged client should connect to your project.
 
-Push a version tag such as `v0.1.0-alpha.1` to trigger `.github/workflows/release.yml`. It builds installers on Windows, macOS, and Linux runners, then publishes them as a GitHub prerelease. The initial workflow packages are unsigned; macOS notarization and Windows code signing require signing credentials configured as repository secrets.
+Push a prerelease tag such as `v0.1.0-alpha.1` to trigger `.github/workflows/release.yml` and publish a GitHub prerelease. Push a stable tag such as `v0.1.0` to publish a regular GitHub release. Both build Windows, macOS, and Linux installers. The initial workflow packages are unsigned; macOS notarization and Windows code signing require signing credentials configured as repository secrets.
 
 ## Current scope
 
