@@ -1,5 +1,7 @@
 # Chat
 
+Owner Jayden Imel, Palmy Flask Business
+
 A Next.js App Router starter for a cloud-synced messaging app, with a responsive dark workspace, Supabase schema, and an Electron desktop shell.
 
 ## Requirements
