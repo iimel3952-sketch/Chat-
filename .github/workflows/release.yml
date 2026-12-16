@@ -58,6 +58,7 @@ jobs:
         with:
           name: installers-${{ matrix.platform }}
           path: ${{ join(matrix.artifacts, '\n') }}
+          compression-level: 0
           if-no-files-found: error
 
   prerelease:
