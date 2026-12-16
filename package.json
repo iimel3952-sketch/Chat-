@@ -78,7 +78,7 @@
     },
     "linux": {
       "category": "Network;InstantMessaging",
-      "desktopName": "com.iimel3952sketch.chat",
+      "maintainer": "Jayden Imel, Palmy Flask Business",
       "target": [
         "AppImage",
         "deb",
