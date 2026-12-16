@@ -1,0 +1,103 @@
+{
+  "name": "chat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A cross-platform cloud messaging starter",
+  "author": "iimel3952-sketch",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"next dev\" \"wait-on http://localhost:3000 && electron .\"",
+    "dev:web": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "desktop": "electron .",
+    "dist": "next build && electron-builder",
+    "dist:win": "next build && electron-builder --win nsis portable",
+    "dist:mac": "next build && electron-builder --mac dmg zip",
+    "dist:linux": "next build && electron-builder --linux AppImage deb tar.gz"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "lucide-react": "^0.468.0",
+    "next": "^16.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "electron": "^45.7.0",
+    "electron-builder": "27.0.0-alpha.17",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.5.2",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.0",
+    "wait-on": "^8.0.0"
+  },
+  "build": {
+    "appId": "com.iimel3952sketch.chat",
+    "productName": "Chat",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "fileOptions": {
+      "files": [
+        "desktop/**/*",
+        "out/**/*",
+        "package.json"
+      ]
+    },
+    "mac": {
+      "category": "public.app-category.social-networking",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "category": "Network;InstantMessaging",
+      "desktopName": "com.iimel3952sketch.chat",
+      "target": [
+        "AppImage",
+        "deb",
+        "tar.gz"
+      ]
+    }
+  },
+  "overrides": {
+    "app-builder-lib": {
+      "semver": "7.8.6"
+    },
+    "node-gyp": {
+      "tar": "8.1.9"
+    },
+    "@electron/rebuild": {
+      "node-gyp": "13.2.0"
+    }
+  },
+  "allowScripts": {
+    "electron@45.7.0": true
+  }
+}
