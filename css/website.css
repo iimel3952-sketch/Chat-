@@ -1,0 +1,10 @@
+
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#070812;color:#f5f7ff;line-height:1.6}
+a{color:#8be9ff;text-decoration:none}.nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;background:rgba(7,8,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff22}
+.logo{font-size:28px;font-weight:900;color:#fff}.links{display:flex;gap:20px;flex-wrap:wrap}.links a{color:#dbe7ff;font-weight:700}.btn{display:inline-block;padding:12px 20px;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:white;font-weight:800;border:0;cursor:pointer}.btn.alt{background:#ffffff18;border:1px solid #ffffff33}
+.hero{padding:72px 6vw;background:radial-gradient(circle at 20% 10%,#7c3aed66,transparent 35%),radial-gradient(circle at 85% 20%,#06b6d455,transparent 35%),linear-gradient(135deg,#09091c,#111827)}
+.hero h1{font-size:clamp(42px,8vw,84px);line-height:1;margin:0 0 18px}.hero p{max-width:760px;font-size:20px;color:#cbd5e1}.wrap{padding:48px 6vw}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}.card{background:#111827cc;border:1px solid #ffffff1f;border-radius:22px;padding:24px;box-shadow:0 20px 50px #0006}.card h3{margin-top:0}
+.mock{max-width:760px;margin:34px 0;background:#0f172acc;border:1px solid #ffffff26;border-radius:26px;padding:22px}.bubble{background:#1e293b;border-radius:18px;padding:14px 16px;margin:12px 0;max-width:85%}.bubble.me{margin-left:auto;background:linear-gradient(90deg,#7c3aed,#2563eb)}
+footer{padding:34px 6vw;border-top:1px solid #ffffff1f;color:#cbd5e1;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+input{width:100%;padding:14px;border-radius:14px;border:1px solid #ffffff33;background:#0b1020;color:white;margin:8px 0 14px}.chatbox{min-height:320px}.menu{display:none;background:none;border:0;color:white;font-size:28px}
+@media(max-width:760px){.menu{display:block}.links{display:none;width:100%;flex-direction:column;padding-top:14px}.links.open{display:flex}.nav{flex-wrap:wrap}.hero{padding-top:44px}}
