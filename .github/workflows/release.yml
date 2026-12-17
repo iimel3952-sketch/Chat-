@@ -34,7 +34,7 @@ jobs:
             artifacts: |
               release/*.exe
           - platform: macos
-            os: macos-latest
+            os: macos-15
             args: --mac dmg zip
             artifacts: |
               release/*.dmg
