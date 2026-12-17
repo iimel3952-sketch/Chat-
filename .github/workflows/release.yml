@@ -31,21 +31,21 @@ jobs:
           - platform: windows
             os: windows-latest
             args: --win nsis portable
-            artifacts:
-              - release/*.exe
+            artifacts: |
+              release/*.exe
           - platform: macos
             os: macos-latest
             args: --mac dmg zip
-            artifacts:
-              - release/*.dmg
-              - release/*.zip
+            artifacts: |
+              release/*.dmg
+              release/*.zip
           - platform: linux
             os: ubuntu-22.04
             args: --linux AppImage deb tar.gz
-            artifacts:
-              - release/*.AppImage
-              - release/*.deb
-              - release/*.tar.gz
+            artifacts: |
+              release/*.AppImage
+              release/*.deb
+              release/*.tar.gz
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -74,7 +74,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: installers-${{ matrix.platform }}
-          path: ${{ join(matrix.artifacts, '\n') }}
+          path: ${{ matrix.artifacts }}
           compression-level: 0
           if-no-files-found: error
 
@@ -83,6 +83,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - name: Check out source for website package
+        uses: actions/checkout@v4
+
       - name: Download platform installers
         uses: actions/download-artifact@v4
         with:
@@ -90,12 +93,16 @@ jobs:
           path: dist
           merge-multiple: true
 
+      - name: Package website version
+        run: zip -r dist/chat-website.zip index.html pages css/website.css js/website.js
+
       - name: Create GitHub release and attach installers
         env:
           GH_TOKEN: ${{ github.token }}
           TAG_NAME: ${{ inputs.tag_name || github.ref_name }}
           PRERELEASE: ${{ inputs.prerelease }}
         run: |
+          RELEASE_NOTES="Desktop installers for Windows (.exe), macOS (.dmg/.zip), and Linux (AppImage/.deb/.tar.gz), plus chat-website.zip (website version package containing index.html, pages/, css/website.css, and js/website.js). Live website: https://iimel3952-sketch.github.io/Chat-/"
           if [[ "$TAG_NAME" == *-* || "$PRERELEASE" == "true" ]]; then
             RELEASE_FLAG="--prerelease"
           else
@@ -104,8 +111,10 @@ jobs:
           if gh release view "$TAG_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
             if [[ "$RELEASE_FLAG" == "--prerelease" ]]; then
-              gh release edit "$TAG_NAME" --repo "$GITHUB_REPOSITORY" --prerelease
+              gh release edit "$TAG_NAME" --repo "$GITHUB_REPOSITORY" --prerelease --notes "$RELEASE_NOTES"
+            else
+              gh release edit "$TAG_NAME" --repo "$GITHUB_REPOSITORY" --notes "$RELEASE_NOTES"
             fi
           else
-            gh release create "$TAG_NAME" dist/* --repo "$GITHUB_REPOSITORY" "$RELEASE_FLAG" --generate-notes
+            gh release create "$TAG_NAME" dist/* --repo "$GITHUB_REPOSITORY" "$RELEASE_FLAG" --notes "$RELEASE_NOTES"
           fi
