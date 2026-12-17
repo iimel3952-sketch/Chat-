@@ -65,7 +65,7 @@
         "zip"
       ]
     },
-    "win": {
+    "win": {"verifyUpdateCodeSignature": false,
       "target": [
         "nsis",
         "portable"
